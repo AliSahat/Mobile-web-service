@@ -7,6 +7,7 @@ import 'pertemuan3/menu_pertemuan3.dart';
 import 'pertemuan4/menu_pertemuan4.dart';
 import 'pertemuan5/menu_pertemuan5.dart';
 import 'pertemuan6/menu_pertemuan6.dart';
+import 'pertemuan7/menu_pertemuan7.dart';
 
 void main() {
   runApp(DevicePreview(enabled: true, builder: (context) => const MyApp()));
@@ -115,6 +116,14 @@ class MenuUtamaPage extends StatelessWidget {
       icon: Icons.auto_awesome_mosaic_rounded,
       colors: [Color(0xFFE84393), Color(0xFFFD79A8)],
       page: MenuPertemuan6Page(),
+    ),
+    _Pertemuan(
+      number: 7,
+      title: 'Pertemuan 7',
+      taskCount: 1,
+      icon: Icons.dashboard_customize_rounded,
+      colors: [Color(0xFF00ACC1), Color(0xFF4DD0E1)],
+      page: MenuPertemuan7Page(),
     ),
   ];
 

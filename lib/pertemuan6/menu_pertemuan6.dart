@@ -33,17 +33,6 @@ class _Tugas {
 class MenuPertemuan6Page extends StatelessWidget {
   const MenuPertemuan6Page({super.key});
 
-  /// Tambahkan tugas Pertemuan 6 di sini, contoh:
-  ///
-  /// ```dart
-  /// _Tugas(
-  ///   title: 'Nama Tugas',
-  ///   subtitle: 'Keterangan singkat',
-  ///   icon: Icons.star_rounded,
-  ///   colors: [Color(0xFFE84393), Color(0xFFFD79A8)],
-  ///   page: NamaTugasPage(),
-  /// ),
-  /// ```
   static const List<_Tugas> _tugas = [
     _Tugas(
       title: 'ListView Menu',
