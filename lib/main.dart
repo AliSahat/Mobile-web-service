@@ -1,6 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'firebase_options.dart';
 
 import 'pertemuan2/menu_pertemuan2.dart';
 import 'pertemuan3/menu_pertemuan3.dart';
@@ -9,8 +13,17 @@ import 'pertemuan5/menu_pertemuan5.dart';
 import 'pertemuan6/menu_pertemuan6.dart';
 import 'pertemuan7/menu_pertemuan7.dart';
 import 'pertemuan8/menu_pertemuan8.dart';
+import 'pertemuan9/menu_pertemuan9.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await Firebase.initializeApp(
+      options: kIsWeb ? DefaultFirebaseOptions.web : null,
+    );
+  } catch (e) {
+    debugPrint('Firebase belum dikonfigurasi: $e');
+  }
   runApp(DevicePreview(enabled: true, builder: (context) => const MyApp()));
 }
 
@@ -133,6 +146,14 @@ class MenuUtamaPage extends StatelessWidget {
       icon: Icons.rocket_launch_rounded,
       colors: [Color(0xFFF39C12), Color(0xFFFDCB6E)],
       page: MenuPertemuan8Page(),
+    ),
+    _Pertemuan(
+      number: 9,
+      title: 'Pertemuan 9',
+      taskCount: 1,
+      icon: Icons.hub_rounded,
+      colors: [Color(0xFF3F51B5), Color(0xFF7986CB)],
+      page: MenuPertemuan9Page(),
     ),
   ];
 

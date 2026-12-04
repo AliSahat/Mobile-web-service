@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "723279012641",
+    "project_id": "mobile-web-service-app",
+    "storage_bucket": "mobile-web-service-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723279012641:android:00e92e42d8e444b474d460",
+        "android_client_info": {
+          "package_name": "com.example.mobile_web_service"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBASxiBDvXwUNtI8yVEwLfHdQOphy9fr4Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

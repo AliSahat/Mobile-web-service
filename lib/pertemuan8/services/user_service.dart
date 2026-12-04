@@ -3,11 +3,18 @@ import 'package:dio/dio.dart';
 import '../model/user_model.dart';
 
 class UserService {
-  static final Dio _dio = Dio();
+  static final Dio _dio = Dio(
+    BaseOptions(
+      headers: {
+        'User-Agent': 'Mozilla/5.0',
+        'Accept': 'application/json',
+      },
+    ),
+  );
   static const _baseUrl = 'https://reqres.in/api';
   static const _users = 'users';
 
-  // Get List User
+  
   static Future<List<UserModel>> fetchUser() async {
     try {
       final response = await _dio.get(
@@ -29,7 +36,7 @@ class UserService {
     }
   }
 
-  // Tugas 7.5: Get Detail User (https://reqres.in/api/users/:id)
+
   static Future<UserModel> fetchUserDetail(int id) async {
     try {
       final response = await _dio.get('$_baseUrl/$_users/$id');
