@@ -15,6 +15,7 @@ import 'pertemuan7/menu_pertemuan7.dart';
 import 'pertemuan8/menu_pertemuan8.dart';
 import 'pertemuan9/menu_pertemuan9.dart';
 import 'pertemuan10/menu_pertemuan10.dart';
+import 'pertemuan11/menu_pertemuan11.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -163,6 +164,14 @@ class MenuUtamaPage extends StatelessWidget {
       icon: Icons.auto_awesome_rounded,
       colors: [Color(0xFF16A34A), Color(0xFF4ADE80)],
       page: MenuPertemuan10Page(),
+    ),
+    _Pertemuan(
+      number: 11,
+      title: 'Pertemuan 11',
+      taskCount: 1,
+      icon: Icons.explore_rounded,
+      colors: [Color(0xFF0F172A), Color(0xFF334155)],
+      page: MenuPertemuan11Page(),
     ),
   ];
 
