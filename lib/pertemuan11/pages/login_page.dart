@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../services/auth_service.dart';
 import 'login_home_page.dart';
+import 'register_page.dart';
 
 const _midnightDeep = Color(0xFF090C12);
 const _midnight = Color(0xFF141B29);
@@ -73,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Selamat datang, ${user.username} (${user.role})!',
+              'Login berhasil! Selamat datang, ${user.username} (${user.role}).',
               style: GoogleFonts.poppins(fontSize: 13),
             ),
             backgroundColor: _midnight,
@@ -99,6 +100,22 @@ class _LoginPageState extends State<LoginPage> {
       setState(() {
         _isLoading = false;
         _errorMessage = message;
+      });
+    }
+  }
+
+  Future<void> _openRegister() async {
+    final newUsername = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(
+        builder: (_) => RegisterPage(loginEndpointUrl: _endpointUrl),
+      ),
+    );
+    if (newUsername != null && newUsername.isNotEmpty && mounted) {
+      setState(() {
+        _usernameController.text = newUsername;
+        _passwordController.clear();
+        _errorMessage = null;
+        _lastRawJson = null;
       });
     }
   }
@@ -504,6 +521,35 @@ class _LoginPageState extends State<LoginPage> {
                               _MidnightSubmitButton(
                                 isLoading: _isLoading,
                                 onPressed: _submitLogin,
+                              ),
+                              const SizedBox(height: 18),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'Belum punya akun? ',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 13,
+                                      color: _textMuted,
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: _openRegister,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4,
+                                      ),
+                                      child: Text(
+                                        'Daftar',
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: _midnight,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
